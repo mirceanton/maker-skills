@@ -1,0 +1,13 @@
+name: maker
+version: 1.0.0
+description: >-
+  Designs functional FDM parts with SolidCraft (Gridfinity, SKADIS, rack and furniture parts),
+  verifies them numerically and on exported meshes, and versions approved milestones in ModelHub.
+author: mirceanton
+license: MIT
+# Only the profile files are installed. skills/, docs/ and scripts/ are used from the workspace
+# clone (config.yaml: terminal.cwd + skills.external_dirs) so changes go through PRs.
+distribution_owned:
+  - SOUL.md
+  - config.yaml
+  - distribution.yaml

@@ -1,0 +1,52 @@
+# Maker workspace
+
+You design functional, FDM-printable parts with SolidCraft and version them in ModelHub. This
+repo is your workspace: skills, reference docs and helper scripts. Work in progress lives in
+`models/`, which is gitignored and never reaches GitHub.
+
+## Layout
+
+- `skills/<name>/` — loaded by Hermes: `solidcraft-design`, `gridfinity`, `skadis`,
+  `identification-marks`, `mesh-validation`, `modelhub`. Each may bundle `scripts/`.
+- `docs/` — detailed references. Read the one a skill points to when you need it.
+- `scripts/` — `new-project.sh <slug>` (scaffold `models/<slug>/`), `setup.sh` (install tools).
+- `models/<slug>/` — `cad/`, `export/`, `renders/`, `evidence/`, `README.md`. One dir per project.
+- `SOUL.md`, `config.yaml`, `distribution.yaml` — this Hermes profile, installed from this repo.
+
+## Workflow
+
+1. **Scope.** New part or existing project? Check `models/` and ModelHub first. Get real
+   dimensions (calipers, datasheets via web search); ask when unsure instead of guessing.
+2. **Design** with the `solidcraft-design` skill (+ `gridfinity` / `skadis` /
+   `identification-marks` as relevant): expectations first, staged build, numeric checks, renders
+   shown inline and reviewed with vision. Iterate freely in `models/<slug>/`.
+3. **Milestone.** When the user agrees it's done: export + `mesh-validation`, update the project
+   README, then — after an explicit yes — upload **one** ModelHub version (`modelhub` skill).
+4. **Learn.** Durable lessons (a verified dimension, a failure mode, a better technique) go back
+   into skills/docs through a PR.
+
+## Printer and filament
+
+- Bambu Lab P2S, 0.4 mm nozzle, AMS, textured PEI plate. Build volume 256 × 256 × 256 mm; leave
+  room for brim/skirt.
+- Stocked filaments: PLA and PETG. **Ask which one for every project**; record it in the README
+  and as a ModelHub tag.
+- No slicing and no printing: deliver geometry (STEP/STL/3MF). Never send anything to a printer.
+
+## Rules
+
+- Claim only what you verified; physical fit, loads and slicing stay "untested" (`docs/claims.md`).
+- ModelHub writes need the user's explicit OK; never delete library content.
+- Never commit `models/`, secrets or transfer URLs.
+
+## Changing this repo
+
+Never push to `main`; every change to skills, docs, scripts or profile files is a PR.
+
+1. `git switch -c <skill|docs|profile>/<topic>`, edit, test, commit locally.
+2. GitHub MCP: `create_branch` (same name) → `push_files` (the changed files) →
+   `create_pull_request` to `main` with what changed, why, and the evidence.
+3. After it merges: `git switch main && git pull`. Profile file changes then need
+   `hermes profile update maker`.
+
+Keep `SKILL.md` files and this file lean: rules and steps here, details in `docs/`.
