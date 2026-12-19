@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # One-time (and upgrade) setup of the maker profile's tools, scoped to the profile.
 # Run from the workspace clone inside the Hermes pod:  scripts/setup.sh
-# Installs solidcraft-cli with mise under $HERMES_HOME and links it into $HERMES_HOME/bin.
+# Installs solidcraft-cli with mise under $HERMES_HOME, links it into $HERMES_HOME/bin and sets
+# SOLIDCRAFT_CLI in the profile .env (Hermes does not put the profile bin/ on PATH).
 set -euo pipefail
 SOLIDCRAFT_VERSION="${SOLIDCRAFT_VERSION:-0.68.0}"
 home="${HERMES_HOME:?run inside the Hermes maker profile (HERMES_HOME is unset)}"
@@ -20,4 +21,7 @@ mise install --yes
 cli="$(mise which solidcraft-cli)"
 ln -sfn "$cli" "$home/bin/solidcraft-cli"
 "$cli" --version
+# Expose the path to the agent's processes (profile .env; not a secret, never committed).
+touch "$home/.env"
+grep -q '^SOLIDCRAFT_CLI=' "$home/.env" || echo "SOLIDCRAFT_CLI=$home/bin/solidcraft-cli" >> "$home/.env"
 echo "SOLIDCRAFT_CLI=$home/bin/solidcraft-cli"

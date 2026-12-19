@@ -9,7 +9,8 @@ An expectations.json stage is {"volume_mm3": V, "bbox": {"min": [...], "max": [.
 Volume is compared with --rtol (default 1e-4), bbox with --atol mm (default 0.01). The report
 (expected, actual, pass/fail per check) prints as JSON so it can be kept as evidence.
 
-The CLI is found as $SOLIDCRAFT_CLI, then `solidcraft-cli` on PATH, then the macOS app bundle.
+The CLI is found as $SOLIDCRAFT_CLI, then `solidcraft-cli` on PATH, then $HERMES_HOME/bin, then
+the macOS app bundle.
 """
 import argparse
 import json
@@ -25,7 +26,8 @@ MAC_APP = "/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli"
 
 
 def cli():
-    for c in (os.environ.get("SOLIDCRAFT_CLI"), shutil.which("solidcraft-cli"), MAC_APP):
+    home_bin = os.path.join(os.environ.get("HERMES_HOME", "/nonexistent"), "bin", "solidcraft-cli")
+    for c in (os.environ.get("SOLIDCRAFT_CLI"), shutil.which("solidcraft-cli"), home_bin, MAC_APP):
         if c and Path(c).exists():
             return c
     sys.exit("solidcraft-cli not found: set SOLIDCRAFT_CLI or put it on PATH")

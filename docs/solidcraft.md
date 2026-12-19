@@ -5,9 +5,10 @@ Mechanics and hard-won gotchas for building parts with SolidCraft. The workflow 
 
 ## Runtime
 
-- The CLI is `solidcraft-cli` (installed per profile by `scripts/setup.sh`; on macOS it is
-  `/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli`). Scripts in this repo find it via
-  `$SOLIDCRAFT_CLI`, then `PATH`, then the macOS bundle.
+- The CLI is `$SOLIDCRAFT_CLI` (installed per profile by `scripts/setup.sh` into
+  `$HERMES_HOME/bin/solidcraft-cli`, which is **not** on PATH: call it as `"$SOLIDCRAFT_CLI"`). On
+  macOS it is `/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli`. Scripts in this repo
+  find it via `$SOLIDCRAFT_CLI`, `PATH`, `$HERMES_HOME/bin`, then the macOS bundle.
 - Discover before building: `solidcraft-cli --help`, `solidcraft-cli commands [ID]` (command
   catalog with exact params) and the bundled guides: `solidcraft-cli skill solidcraft-modeling
   reference.md`, `solidcraft-cli skill solidcraft-checking`. Never guess params from another CAD

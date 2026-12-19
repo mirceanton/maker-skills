@@ -4,14 +4,15 @@
 Usage: sc_client.py calls.json [outdir]
 
 One headless MCP session (`solidcraft-cli mcp --headless`), so dependent calls share state.
-The CLI is $SOLIDCRAFT_CLI, else solidcraft-cli on PATH, else the macOS app bundle.
+The CLI is $SOLIDCRAFT_CLI, else solidcraft-cli on PATH, else $HERMES_HOME/bin, else the macOS app.
 calls.json: [{"tool": "name", "args": {...}}, ...]  -- run in one session, in order.
 Text results print; image results are saved as PNGs in outdir.
 """
 import base64, json, os, shutil, subprocess, sys
 
 MAC_APP = "/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli"
-CLI = next((c for c in (os.environ.get("SOLIDCRAFT_CLI"), shutil.which("solidcraft-cli"), MAC_APP)
+HOME_BIN = os.path.join(os.environ.get("HERMES_HOME", "/nonexistent"), "bin", "solidcraft-cli")
+CLI = next((c for c in (os.environ.get("SOLIDCRAFT_CLI"), shutil.which("solidcraft-cli"), HOME_BIN, MAC_APP)
             if c and os.path.exists(c)), None) or sys.exit("solidcraft-cli not found: set SOLIDCRAFT_CLI or put it on PATH")
 calls = json.load(open(sys.argv[1]))
 outdir = sys.argv[2] if len(sys.argv) > 2 else "."
