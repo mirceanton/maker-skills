@@ -9,7 +9,7 @@ The signature in the URL is the only credential: no Authorization header is sent
 after ~5 minutes — mint them right before calling this.
 
 ModelHub keeps files by basename and silently skips extensions outside its allowlist. This prints
-the JSON response and exits 2 when any file was skipped, so a skipped .sc or README is never
+the JSON response and exits 2 when any file was skipped, so a skipped file is never
 mistaken for a complete milestone.
 """
 import argparse
