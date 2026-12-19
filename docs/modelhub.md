@@ -22,10 +22,11 @@ From `models/<project>/`: editable `.sc`, STEP, STL, geometry-only 3MF (`--quali
 every part, final renders (PNG), and `README.md` (what it is, actual clearances, material,
 assumptions, verification summary, what is unverified).
 
-**Allowlist caveat:** ModelHub currently accepts only `stl 3mf obj step stp` (models) and
-`png jpg jpeg webp gif pdf` (attachments). Other files are **skipped silently** — `.sc` and
-`.md` are skipped until ModelHub's allowlist is extended. `mh_upload.py` exits 2 and names the
-skipped files; tell the user which files did not make it, and keep them in `models/<project>/`.
+**Allowlist:** ModelHub keeps model files (`stl 3mf obj step stp`), images and PDFs
+(`png jpg jpeg webp gif pdf`), and documents (`sc md`: downloadable, no preview). The `.sc` and
+`README.md` are attachments, so they never become the primary file. Any other extension is
+**skipped silently**: `mh_upload.py` exits 2 and names the skipped files; tell the user which
+files did not make it, and keep them in `models/<project>/`.
 
 ## Upload (new model or new version)
 

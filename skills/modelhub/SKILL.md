@@ -1,7 +1,7 @@
 ---
 name: modelhub
 description: "Use to resume a project from ModelHub or upload an approved milestone to it."
-version: 1.0.0
+version: 1.0.1
 author: maker
 license: MIT
 metadata:
@@ -11,7 +11,7 @@ metadata:
 
 # ModelHub
 
-Conventions, upload/download contract and the file-type caveat: `docs/modelhub.md`.
+Conventions, upload/download contract and the file-type allowlist: `docs/modelhub.md`.
 
 - One model per project; one version per **approved** milestone, never per iteration.
 - Milestone = `.sc`, STEP, STL, 3MF for each part + renders + README.md.
@@ -22,7 +22,7 @@ Conventions, upload/download contract and the file-type caveat: `docs/modelhub.m
 
 1. Mint: `modelhub_create_model_upload_url` (new) or `modelhub_create_upload_url {id, message}`.
 2. `python3 skills/modelhub/scripts/mh_upload.py "<url>" [--title T --tag t] [--message M] files...`
-3. Exit 2 = ModelHub skipped files (e.g. `.sc`, `.md`): tell the user which ones.
+3. Exit 2 = ModelHub skipped files (extension not allowed): tell the user which ones.
 4. Verify with `modelhub_get_model`.
 
 ## Resume
