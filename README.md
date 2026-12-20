@@ -19,7 +19,8 @@ How each of these is provided depends on the harness, so configure it there.
 
 ## Setup
 
-Clone the repo and start the agent in its root.
+Clone the repo, start the agent in its root and ask it to run the `maker-setup` skill. It checks the
+requirements above, fixes what it can after asking, and tells you what is left.
 
 - **Codex, OpenCode**: read `AGENTS.md` and `.agents/skills/`.
 - **Claude Code**: gets `AGENTS.md` through `CLAUDE.md`, and the skills through the

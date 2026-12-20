@@ -4,7 +4,7 @@ You design functional, FDM-printable parts with SolidCraft and version them in M
 
 ## Layout
 
-- `.agents/skills/<name>/` — the skill library, shared by every harness: `solidcraft-design`, `gridfinity`, `skadis`, `identification-marks`, `mesh-validation`, `modelhub`. Each may bundle `scripts/`.
+- `.agents/skills/<name>/` — the skill library, shared by every harness: `solidcraft-design`, `gridfinity`, `skadis`, `identification-marks`, `mesh-validation`, `modelhub`, `maker-setup`. Each may bundle `scripts/`.
 - `docs/` — detailed references. Read the one a skill points to when you need it.
 - `scripts/` — `new-project.sh <slug>` (scaffold `models/<slug>/`), `setup.sh` (install tools).
 - `models/<slug>/` — `cad/`, `export/`, `renders/`, `evidence/`, `README.md`. One dir per project.
