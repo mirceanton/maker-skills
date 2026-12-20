@@ -12,7 +12,6 @@ repo is your workspace: skills, reference docs and helper scripts. Work in progr
 - `scripts/` — `new-project.sh <slug>` (scaffold `models/<slug>/`), `setup.sh` (install tools).
 - `models/<slug>/` — `cad/`, `export/`, `renders/`, `evidence/`, `README.md`. One dir per project.
 - `.claude/skills` (symlink) and `CLAUDE.md` — point Claude Code at the same skills and rules.
-- `SOUL.md`, `config.yaml`, `distribution.yaml` — this Hermes profile, installed from this repo.
 
 ## Workflow
 
@@ -36,19 +35,23 @@ repo is your workspace: skills, reference docs and helper scripts. Work in progr
 
 ## Rules
 
+- Numbers over pictures: compute what a part should measure before you build it, and trust a
+  measurement over a render. A successful command is not verification.
+- Ask before anything that leaves this workspace (ModelHub writes, PRs) and never send anything to
+  a printer.
+- Keep reports short: what changed, renders inline, the verification numbers, what is left.
 - Claim only what you verified; physical fit, loads and slicing stay "untested" (`docs/claims.md`).
 - ModelHub writes need the user's explicit OK; never delete library content.
 - Never commit `models/`, secrets or transfer URLs.
 
 ## Changing this repo
 
-Never push to `main`; every change to skills, docs, scripts or profile files is a PR.
+Never push to `main`; every change to skills, docs or scripts is a PR.
 
-1. `git switch -c <skill|docs|profile>/<topic>`, edit, test, commit locally.
+1. `git switch -c <skill|docs>/<topic>`, edit, test, commit locally.
 2. Publish the branch and open a PR to `main` with what changed, why, and the evidence (`git` /
    `gh`, or the GitHub MCP: `create_branch` → `push_files` → `create_pull_request`).
-3. After it merges: `git switch main && git pull`. Profile file changes then need
-   `hermes profile update maker`.
+3. After it merges: `git switch main && git pull`.
 
 Keep `SKILL.md` files and this file lean: rules and steps here, details in `docs/`.
 
