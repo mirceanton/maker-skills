@@ -27,6 +27,6 @@ Load `solidcraft-design` too. Geometry, profiles and gotchas: `docs/gridfinity.m
 
 1. Get item dims (calipers > product page > photos); ask when sources disagree.
 2. Budget cells in Python; generate the base:
-   `python3 skills/gridfinity/scripts/gridfinity_bin.py --cells NxM [--coupon] --out models/<p>/cad`
+   `python3 .agents/skills/gridfinity/scripts/gridfinity_bin.py --cells NxM [--coupon] --out models/<p>/cad`
 3. Build + `sc_expect.py` each stage, then add pockets/dividers as further stages, cut from above.
 4. Gate delivery on `check_pockets.py` (every pocket opens through the top) + `validate_mesh.py`.

@@ -11,7 +11,7 @@ metadata:
 
 # Mesh validation
 
-Details: `docs/verification.md`. Scripts in `skills/mesh-validation/scripts/` (stdlib only).
+Details: `docs/verification.md`. Scripts in `.agents/skills/mesh-validation/scripts/` (stdlib only).
 
 1. Export exact STEP, the `.sc`, one-part STL and geometry-only 3MF (`--quality fine`). A geometry
    3MF is not a sliced project; don't call it one.

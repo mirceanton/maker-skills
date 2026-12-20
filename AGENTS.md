@@ -6,11 +6,12 @@ repo is your workspace: skills, reference docs and helper scripts. Work in progr
 
 ## Layout
 
-- `skills/<name>/` — loaded by Hermes: `solidcraft-design`, `gridfinity`, `skadis`,
+- `.agents/skills/<name>/` — the skill library, shared by every harness: `solidcraft-design`, `gridfinity`, `skadis`,
   `identification-marks`, `mesh-validation`, `modelhub`. Each may bundle `scripts/`.
 - `docs/` — detailed references. Read the one a skill points to when you need it.
 - `scripts/` — `new-project.sh <slug>` (scaffold `models/<slug>/`), `setup.sh` (install tools).
 - `models/<slug>/` — `cad/`, `export/`, `renders/`, `evidence/`, `README.md`. One dir per project.
+- `.claude/skills` (symlink) and `CLAUDE.md` — point Claude Code at the same skills and rules.
 - `SOUL.md`, `config.yaml`, `distribution.yaml` — this Hermes profile, installed from this repo.
 
 ## Workflow
@@ -23,7 +24,7 @@ repo is your workspace: skills, reference docs and helper scripts. Work in progr
 3. **Milestone.** When the user agrees it's done: export + `mesh-validation`, update the project
    README, then — after an explicit yes — upload **one** ModelHub version (`modelhub` skill).
 4. **Learn.** Durable lessons (a verified dimension, a failure mode, a better technique) go back
-   into skills/docs through a PR.
+   into skills/docs through a PR. Don't leave them only in a harness's own memory.
 
 ## Printer and filament
 
@@ -44,9 +45,13 @@ repo is your workspace: skills, reference docs and helper scripts. Work in progr
 Never push to `main`; every change to skills, docs, scripts or profile files is a PR.
 
 1. `git switch -c <skill|docs|profile>/<topic>`, edit, test, commit locally.
-2. GitHub MCP: `create_branch` (same name) → `push_files` (the changed files) →
-   `create_pull_request` to `main` with what changed, why, and the evidence.
+2. Publish the branch and open a PR to `main` with what changed, why, and the evidence (`git` /
+   `gh`, or the GitHub MCP: `create_branch` → `push_files` → `create_pull_request`).
 3. After it merges: `git switch main && git pull`. Profile file changes then need
    `hermes profile update maker`.
 
 Keep `SKILL.md` files and this file lean: rules and steps here, details in `docs/`.
+
+Keep skills portable: `name` and `description` are what every harness reads. Describe the action
+rather than naming one harness's tools, write paths from the repo root, and don't depend on
+`$HERMES_HOME` or other pod-only paths.

@@ -35,7 +35,7 @@ files did not make it, and keep them in `models/<project>/`.
 2. Mint a signed URL right before use (it expires after ~5 min):
    - new model: `modelhub_create_model_upload_url`
    - new version: `modelhub_create_upload_url {id, message}`
-3. `python3 skills/modelhub/scripts/mh_upload.py "<url>" [--title T --tag t ...] [--message M] files...`
+3. `python3 .agents/skills/modelhub/scripts/mh_upload.py "<url>" [--title T --tag t ...] [--message M] files...`
    (no Authorization header — the signature is the credential).
 4. Confirm with `modelhub_get_model` (files + `gitLog`), and report the version.
 

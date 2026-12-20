@@ -24,7 +24,7 @@ its axis at H âˆ’ 4, cutter spanning past both wall faces. Rim comfort fillet â‰
 `tangent_chain: false` if wanted (larger radii fail next to a scoop).
 
 ```sh
-python3 skills/gridfinity/scripts/gridfinity_bin.py --cells 2x1 --coupon --out models/<p>/cad
+python3 .agents/skills/gridfinity/scripts/gridfinity_bin.py --cells 2x1 --coupon --out models/<p>/cad
 ```
 
 emits stage scripts + `expectations.json`; build each stage and check it with `sc_expect.py`.

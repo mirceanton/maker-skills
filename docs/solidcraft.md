@@ -1,7 +1,7 @@
 # SolidCraft reference
 
 Mechanics and hard-won gotchas for building parts with SolidCraft. The workflow itself is in
-`skills/solidcraft-design/SKILL.md`; checks are in [verification.md](verification.md).
+`.agents/skills/solidcraft-design/SKILL.md`; checks are in [verification.md](verification.md).
 
 ## Runtime
 
@@ -39,10 +39,10 @@ solidcraft-cli script part.sc --out part.commands.json               # replayabl
 - `--param NAME=EXPR` only overrides existing named parameters.
 - `script` export omits appearances and print-face assignments (the `.sc` keeps them). Replay it
   before claiming reproducibility.
-- `skills/solidcraft-design/scripts/sc_expect.py` wraps `eval` and compares volume/bbox/body count.
+- `.agents/skills/solidcraft-design/scripts/sc_expect.py` wraps `eval` and compares volume/bbox/body count.
 
 **Headless MCP session.** For many dependent calls (topology picks, measure, screenshots) in one
-process: `skills/solidcraft-design/scripts/sc_client.py calls.json outdir` runs
+process: `.agents/skills/solidcraft-design/scripts/sc_client.py calls.json outdir` runs
 `solidcraft-cli mcp --headless` with `[{"tool": ..., "args": ...}]`, prints text results and
 saves images to `outdir`. Manual protocol: JSON-RPC `initialize` (protocol `2025-06-18`), then
 `notifications/initialized`, then `tools/list`; fail on JSON-RPC errors or `isError`.

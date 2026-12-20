@@ -52,7 +52,7 @@ auxiliary:
     reasoning_effort: ''
 
 # The workspace is the clone of this repo: AGENTS.md is picked up from the cwd, and the
-# skills load from it (read-only to the curator; changes go through PRs).
+# skills load from it; changes go through PRs.
 terminal:
   backend: local
   cwd: /opt/data/profiles/maker/workspace/maker-skills
@@ -61,7 +61,9 @@ terminal:
 
 skills:
   external_dirs:
-    - workspace/maker-skills/skills
+    - workspace/maker-skills/.agents/skills
+  # New skills go into the repo too, so they can be reviewed and used by other harnesses.
+  create_dir: workspace/maker-skills/.agents/skills
 
 mcp_servers:
   ModelHub:

@@ -2,7 +2,15 @@
 
 Hermes `maker` profile: designs functional FDM parts with SolidCraft and versions them in
 ModelHub. Start with [AGENTS.md](AGENTS.md) (workflow, printer, repo rules). Skills live in
-[`skills/`](skills), references in [`docs/`](docs).
+[`.agents/skills/`](.agents/skills), references in [`docs/`](docs).
+
+## Using another harness
+
+Skills follow the `SKILL.md` format, so the repo also works outside Hermes: start the tool in the
+repo root. Codex and OpenCode read `.agents/skills/`; Claude Code reads it through the
+`.claude/skills` symlink and gets `AGENTS.md` through `CLAUDE.md`. MCP servers (ModelHub and the
+rest) are configured per tool; `config.yaml` only covers Hermes. On macOS the scripts use
+SolidCraft.app.
 
 ## Install (inside the Hermes pod)
 

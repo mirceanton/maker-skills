@@ -21,7 +21,7 @@ independently of SolidCraft, then on the exported mesh.
   perspective render.
 - Count pocket centres from the script/topology, not from an occluded picture.
 
-## Exported meshes (`skills/mesh-validation/scripts/`)
+## Exported meshes (`.agents/skills/mesh-validation/scripts/`)
 
 `validate_mesh.py part.stl part.3mf --volume V --size X Y Z [--report evidence/mesh.json]`
 checks: mm units, one connected component, no degenerate triangles, every edge shared by

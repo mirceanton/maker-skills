@@ -21,7 +21,7 @@ Conventions, upload/download contract and the file-type allowlist: `docs/modelhu
 ## Upload
 
 1. Mint: `modelhub_create_model_upload_url` (new) or `modelhub_create_upload_url {id, message}`.
-2. `python3 skills/modelhub/scripts/mh_upload.py "<url>" [--title T --tag t] [--message M] files...`
+2. `python3 .agents/skills/modelhub/scripts/mh_upload.py "<url>" [--title T --tag t] [--message M] files...`
 3. Exit 2 = ModelHub skipped files (extension not allowed): tell the user which ones.
 4. Verify with `modelhub_get_model`.
 
