@@ -1,7 +1,7 @@
-# maker-skills
+# Maker Workspace
 
 Skills and reference docs for designing functional FDM parts with SolidCraft and versioning them in
-ModelHub. They work with any agent harness that reads `SKILL.md`.
+[ModelHub](https://github.com/mirceanton/model-hub). They work with any agent harness that reads `SKILL.md`.
 
 Start with [AGENTS.md](AGENTS.md) (workflow, printer, repo rules). Skills live in
 [`.agents/skills/`](.agents/skills), references in [`docs/`](docs).
